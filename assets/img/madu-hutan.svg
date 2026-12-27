@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <defs>
+    <linearGradient id="bg-madu" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fbf0d9"/>
+      <stop offset="100%" stop-color="#f2d694"/>
+    </linearGradient>
+    <linearGradient id="jar-madu" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#c97b12"/>
+      <stop offset="35%" stop-color="#f0a828"/>
+      <stop offset="78%" stop-color="#d88a18"/>
+      <stop offset="100%" stop-color="#a8620c"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg-madu)"/>
+  <g fill="#e5b95c" opacity="0.35">
+    <polygon points="72,62 96,48 120,62 120,90 96,104 72,90"/>
+    <polygon points="96,104 120,90 144,104 144,132 120,146 96,132"/>
+    <polygon points="292,162 316,148 340,162 340,190 316,204 292,190"/>
+  </g>
+  <ellipse cx="200" cy="256" rx="88" ry="13" fill="#784606" opacity="0.18"/>
+  <rect x="164" y="64" width="72" height="24" rx="5" fill="#593515"/>
+  <rect x="158" y="84" width="84" height="16" rx="4" fill="#d9a554"/>
+  <rect x="136" y="100" width="128" height="148" rx="34" fill="url(#jar-madu)"/>
+  <path d="M156 122v100" stroke="#fff7df" stroke-width="8" stroke-linecap="round" opacity="0.32"/>
+  <rect x="152" y="142" width="96" height="72" rx="8" fill="#fffaf0"/>
+  <rect x="158" y="148" width="84" height="60" rx="5" fill="none" stroke="#c97b12" stroke-width="1.8"/>
+  <text x="200" y="174" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#593515">MADU HUTAN</text>
+  <text x="200" y="191" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" letter-spacing="1.2" fill="#a8620c">SUMBAWA • 500ML</text>
+  <line x1="286" y1="242" x2="322" y2="112" stroke="#996127" stroke-width="7" stroke-linecap="round"/>
+  <ellipse cx="322" cy="112" rx="14" ry="18" transform="rotate(15 322 112)" fill="#b87834"/>
+  <line x1="308" y1="106" x2="336" y2="112" stroke="#7d4c1c" stroke-width="3"/>
+  <line x1="309" y1="115" x2="335" y2="121" stroke="#7d4c1c" stroke-width="3"/>
+</svg>

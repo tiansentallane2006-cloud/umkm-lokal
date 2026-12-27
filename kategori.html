@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Daftar kategori produk dan informasi mitra pemasok UMKM toko NiagaLokal.">
+  <title>Kategori &amp; Pemasok | NiagaLokal UMKM</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a href="#konten-utama" class="skip-link">Lewati ke konten utama</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/img/logo-niagalokal.svg" alt="Ikon toko NiagaLokal berwarna hijau tua dan terakota" width="44" height="44">
+        <span class="brand-text">
+          <strong>NiagaLokal</strong>
+          <small>Katalog &amp; Inventaris UMKM</small>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Navigasi utama">
+        <ul>
+          <li><a href="index.html">Daftar Produk</a></li>
+          <li><a href="tambah-produk.html">Tambah Produk</a></li>
+          <li><a href="detail-produk.html">Detail Produk</a></li>
+          <li><a href="kategori.html" aria-current="page">Kategori</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="konten-utama" class="container main-content">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Daftar Produk</a></li>
+        <li aria-current="page">Kategori &amp; Pemasok</li>
+      </ol>
+    </nav>
+
+    <section class="page-hero compact" aria-labelledby="judul-kategori">
+      <div class="hero-copy">
+        <p class="eyebrow">Struktur Katalog</p>
+        <h1 id="judul-kategori">Kategori Produk &amp; Mitra Pemasok</h1>
+        <p>
+          Atur pengelompokan produk untuk memudahkan pencarian di etalase toko dan
+          pengelolaan pemesanan ulang kepada mitra UMKM.
+        </p>
+      </div>
+    </section>
+
+    <div class="form-layout">
+      <section class="card table-section" aria-labelledby="judul-daftar-kategori">
+        <header class="section-header">
+          <div>
+            <h2 id="judul-daftar-kategori">Daftar Kategori Aktif</h2>
+            <p class="section-subtitle">Total 5 kategori terdaftar pada sistem inventaris.</p>
+          </div>
+        </header>
+
+        <div class="table-responsive">
+          <table class="data-table">
+            <caption>Tabel kategori produk NiagaLokal, awalan kode SKU, jumlah produk, dan lokasi penyimpanan.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Nama Kategori</th>
+                <th scope="col">Prefix SKU</th>
+                <th scope="col" class="num">Jumlah SKU</th>
+                <th scope="col">Lokasi Rak</th>
+                <th scope="col">Mitra Utama</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Minuman</th>
+                <td class="mono">KOP</td>
+                <td class="num">1</td>
+                <td>Rak A</td>
+                <td>Koperasi Tani Gayo Mandiri</td>
+              </tr>
+              <tr>
+                <th scope="row">Makanan Ringan</th>
+                <td class="mono">KRP</td>
+                <td class="num">1</td>
+                <td>Rak B</td>
+                <td>Dapur Tempe Lestari</td>
+              </tr>
+              <tr>
+                <th scope="row">Herbal &amp; Madu</th>
+                <td class="mono">MDU</td>
+                <td class="num">1</td>
+                <td>Rak A</td>
+                <td>Kelompok Madu Hutan Sumbawa</td>
+              </tr>
+              <tr>
+                <th scope="row">Bumbu &amp; Sambal</th>
+                <td class="mono">SMB</td>
+                <td class="num">1</td>
+                <td>Rak C</td>
+                <td>Sambal Rumahan Bu Sari</td>
+              </tr>
+              <tr>
+                <th scope="row">Fesyen &amp; Kriya</th>
+                <td class="mono">BTK / TAS</td>
+                <td class="num">2</td>
+                <td>Rak D</td>
+                <td>Sentra Batik &amp; Anyaman Nusantara</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <th scope="row" colspan="2">Total SKU Terdaftar</th>
+                <td class="num">6</td>
+                <td colspan="2">5 mitra UMKM aktif</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </section>
+
+      <aside class="aside-panel">
+        <section class="card" aria-labelledby="judul-tambah-kategori">
+          <h2 id="judul-tambah-kategori">Tambah Kategori Baru</h2>
+          <form action="kategori.html" method="post" class="mini-form">
+            <div class="form-group">
+              <label for="nama-kategori-baru">Nama Kategori <span class="required-mark" aria-hidden="true">*</span></label>
+              <input type="text" id="nama-kategori-baru" name="nama_kategori" placeholder="Contoh: Perawatan Alami" required>
+            </div>
+
+            <div class="form-group">
+              <label for="prefix-sku">Prefix Kode SKU <span class="required-mark" aria-hidden="true">*</span></label>
+              <input type="text" id="prefix-sku" name="prefix_sku" placeholder="Contoh: PRW" maxlength="5" required>
+            </div>
+
+            <div class="form-group">
+              <label for="lokasi-rak">Lokasi Rak Gudang</label>
+              <select id="lokasi-rak" name="lokasi_rak">
+                <option value="Rak A">Rak A &mdash; Kering &amp; Sejuk</option>
+                <option value="Rak B">Rak B &mdash; Camilan</option>
+                <option value="Rak C">Rak C &mdash; Botol Kaca</option>
+                <option value="Rak D">Rak D &mdash; Non-Pangan / Kriya</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="keterangan-kategori">Keterangan</label>
+              <textarea id="keterangan-kategori" name="keterangan" rows="3" placeholder="Catatan singkat jenis produk dalam kategori ini..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">Simpan Kategori</button>
+          </form>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-brand"><strong>NiagaLokal</strong> &mdash; Katalog &amp; Inventaris Produk UMKM</p>
+        <p class="footer-copy">&copy; 2026 NiagaLokal. Proyek Aplikasi Fullstack Perkuliahan.</p>
+      </div>
+      <nav aria-label="Navigasi footer">
+        <ul>
+          <li><a href="index.html">Daftar Produk</a></li>
+          <li><a href="tambah-produk.html">Tambah Produk</a></li>
+          <li><a href="detail-produk.html">Detail Produk</a></li>
+          <li><a href="kategori.html">Kategori</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

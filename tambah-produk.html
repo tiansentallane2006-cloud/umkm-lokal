@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Formulir tambah dan ubah data produk inventaris toko UMKM NiagaLokal.">
+  <title>Tambah / Edit Produk | NiagaLokal UMKM</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a href="#konten-utama" class="skip-link">Lewati ke konten utama</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/img/logo-niagalokal.svg" alt="Ikon toko NiagaLokal berwarna hijau tua dan terakota" width="44" height="44">
+        <span class="brand-text">
+          <strong>NiagaLokal</strong>
+          <small>Katalog &amp; Inventaris UMKM</small>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Navigasi utama">
+        <ul>
+          <li><a href="index.html">Daftar Produk</a></li>
+          <li><a href="tambah-produk.html" aria-current="page">Tambah Produk</a></li>
+          <li><a href="detail-produk.html">Detail Produk</a></li>
+          <li><a href="kategori.html">Kategori</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="konten-utama" class="container main-content">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Daftar Produk</a></li>
+        <li aria-current="page">Tambah / Edit Produk</li>
+      </ol>
+    </nav>
+
+    <section class="page-hero compact" aria-labelledby="judul-form">
+      <div class="hero-copy">
+        <p class="eyebrow">Manajemen Data Produk</p>
+        <h1 id="judul-form">Formulir Tambah / Edit Produk</h1>
+        <p>
+          Lengkapi informasi produk di bawah ini dengan akurat. Kolom bertanda bintang
+          (<span class="required-mark" aria-label="wajib diisi">*</span>) wajib diisi sebelum menyimpan.
+        </p>
+      </div>
+    </section>
+
+    <div class="form-layout">
+      <article class="card form-card">
+        <form action="index.html" method="post" enctype="multipart/form-data" class="product-form">
+          <fieldset>
+            <legend>1. Identitas Produk</legend>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="nama-produk">Nama Produk <span class="required-mark" aria-hidden="true">*</span></label>
+                <input type="text" id="nama-produk" name="nama_produk" placeholder="Contoh: Kopi Arabika Gayo 250g" required maxlength="100">
+              </div>
+
+              <div class="form-group">
+                <label for="kode-sku">Kode SKU <span class="required-mark" aria-hidden="true">*</span></label>
+                <input type="text" id="kode-sku" name="sku" placeholder="Contoh: KOP-001" required pattern="[A-Za-z]{3}-[0-9]{3}" aria-describedby="bantuan-sku">
+                <small id="bantuan-sku" class="field-hint">Format: 3 huruf kategori, tanda hubung, lalu 3 angka.</small>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="kategori-produk">Kategori <span class="required-mark" aria-hidden="true">*</span></label>
+                <select id="kategori-produk" name="kategori" required>
+                  <option value="">-- Pilih kategori produk --</option>
+                  <option value="minuman">Minuman</option>
+                  <option value="makanan-ringan">Makanan Ringan</option>
+                  <option value="herbal-madu">Herbal &amp; Madu</option>
+                  <option value="bumbu-sambal">Bumbu &amp; Sambal</option>
+                  <option value="fesyen-kriya">Fesyen &amp; Kriya</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="pemasok-produk">Pemasok / Produsen UMKM</label>
+                <input type="text" id="pemasok-produk" name="pemasok" placeholder="Contoh: Koperasi Tani Gayo Mandiri">
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>2. Harga, Stok &amp; Dimensi</legend>
+
+            <div class="form-row three-col">
+              <div class="form-group">
+                <label for="harga-jual">Harga Jual (Rp) <span class="required-mark" aria-hidden="true">*</span></label>
+                <input type="number" id="harga-jual" name="harga_jual" min="500" step="500" placeholder="65000" required>
+              </div>
+
+              <div class="form-group">
+                <label for="harga-modal">Harga Modal (Rp)</label>
+                <input type="number" id="harga-modal" name="harga_modal" min="0" step="500" placeholder="45000">
+              </div>
+
+              <div class="form-group">
+                <label for="berat-gram">Berat Bersih (gram) <span class="required-mark" aria-hidden="true">*</span></label>
+                <input type="number" id="berat-gram" name="berat_gram" min="1" placeholder="250" required>
+              </div>
+            </div>
+
+            <div class="form-row three-col">
+              <div class="form-group">
+                <label for="jumlah-stok">Jumlah Stok Awal <span class="required-mark" aria-hidden="true">*</span></label>
+                <input type="number" id="jumlah-stok" name="stok" min="0" value="0" required>
+              </div>
+
+              <div class="form-group">
+                <label for="stok-minimum">Batas Stok Minimum</label>
+                <input type="number" id="stok-minimum" name="stok_minimum" min="0" value="10" aria-describedby="bantuan-minimum">
+                <small id="bantuan-minimum" class="field-hint">Tandai &ldquo;Stok Menipis&rdquo; di bawah angka ini.</small>
+              </div>
+
+              <div class="form-group">
+                <label for="satuan-produk">Satuan Unit</label>
+                <select id="satuan-produk" name="satuan">
+                  <option value="pcs">Pcs / Buah</option>
+                  <option value="pack">Pack / Pouch</option>
+                  <option value="botol">Botol / Toples</option>
+                  <option value="lembar">Lembar / Kain</option>
+                </select>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>3. Status Penjualan &amp; Atribut</legend>
+
+            <div class="form-group">
+              <p class="field-group-label">Status Ketersediaan</p>
+              <div class="choice-group">
+                <label for="status-aktif" class="choice-item">
+                  <input type="radio" id="status-aktif" name="status_produk" value="aktif" checked>
+                  <span>Aktif (Tampil di katalog)</span>
+                </label>
+                <label for="status-draf" class="choice-item">
+                  <input type="radio" id="status-draf" name="status_produk" value="draf">
+                  <span>Draf (Disimpan sementara)</span>
+                </label>
+                <label for="status-arsip" class="choice-item">
+                  <input type="radio" id="status-arsip" name="status_produk" value="arsip">
+                  <span>Arsip (Tidak dijual)</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <p class="field-group-label">Label Tambahan</p>
+              <div class="choice-group">
+                <label for="flag-unggulan" class="choice-item">
+                  <input type="checkbox" id="flag-unggulan" name="label[]" value="unggulan">
+                  <span>Produk Unggulan</span>
+                </label>
+                <label for="flag-halal" class="choice-item">
+                  <input type="checkbox" id="flag-halal" name="label[]" value="halal">
+                  <span>Bersertifikat Halal</span>
+                </label>
+                <label for="flag-lokal" class="choice-item">
+                  <input type="checkbox" id="flag-lokal" name="label[]" value="bpom">
+                  <span>Izin PIRT / BPOM</span>
+                </label>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>4. Deskripsi &amp; Foto Produk</legend>
+
+            <div class="form-group">
+              <label for="deskripsi-produk">Deskripsi Lengkap Produk <span class="required-mark" aria-hidden="true">*</span></label>
+              <textarea id="deskripsi-produk" name="deskripsi" rows="5" placeholder="Jelaskan bahan baku, asal produksi, keunggulan rasa/kualitas, serta cara penyimpanan produk..." required></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="foto-produk">Unggah Foto Produk</label>
+              <input type="file" id="foto-produk" name="foto" accept="image/png, image/jpeg, image/webp, image/svg+xml" aria-describedby="bantuan-foto">
+              <small id="bantuan-foto" class="field-hint">Format yang didukung: JPG, PNG, WebP, atau SVG. Maksimal 2 MB.</small>
+            </div>
+
+            <div class="form-group">
+              <label for="alt-foto">Teks Alternatif Foto (Alt Text)</label>
+              <input type="text" id="alt-foto" name="alt_foto" placeholder="Contoh: Kemasan pouch Kopi Arabika Gayo 250 gram berwarna cokelat tua">
+            </div>
+
+            <div class="form-group">
+              <label for="tanggal-masuk">Tanggal Masuk Gudang</label>
+              <input type="date" id="tanggal-masuk" name="tanggal_masuk">
+            </div>
+          </fieldset>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Simpan Data Produk</button>
+            <button type="reset" class="btn btn-ghost">Kosongkan Form</button>
+            <a href="index.html" class="btn btn-secondary">Batal &amp; Kembali</a>
+          </div>
+        </form>
+      </article>
+
+      <aside class="aside-panel" aria-labelledby="judul-panduan">
+        <section class="card">
+          <h2 id="judul-panduan">Panduan Penulisan SKU</h2>
+          <p>Gunakan awalan kode kategori yang konsisten agar stok mudah dicari saat transaksi:</p>
+          <ul class="guide-list">
+            <li><strong>KOP-xxx</strong> &mdash; Kopi &amp; Minuman</li>
+            <li><strong>KRP-xxx</strong> &mdash; Keripik &amp; Makanan Ringan</li>
+            <li><strong>MDU-xxx</strong> &mdash; Herbal &amp; Madu</li>
+            <li><strong>SMB-xxx</strong> &mdash; Bumbu &amp; Sambal</li>
+            <li><strong>BTK / TAS-xxx</strong> &mdash; Fesyen &amp; Kriya</li>
+          </ul>
+        </section>
+
+        <section class="card tip-card">
+          <h2>Tips Foto &amp; Aksesibilitas</h2>
+          <p>
+            Pastikan foto produk memiliki pencahayaan terang dan latar belakang bersih.
+            Selalu isi <strong>teks alternatif (alt text)</strong> agar katalog tetap mudah
+            dipahami oleh pengguna pembaca layar dan mesin pencari.
+          </p>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-brand"><strong>NiagaLokal</strong> &mdash; Katalog &amp; Inventaris Produk UMKM</p>
+        <p class="footer-copy">&copy; 2026 NiagaLokal. Proyek Aplikasi Fullstack Perkuliahan.</p>
+      </div>
+      <nav aria-label="Navigasi footer">
+        <ul>
+          <li><a href="index.html">Daftar Produk</a></li>
+          <li><a href="tambah-produk.html">Tambah Produk</a></li>
+          <li><a href="detail-produk.html">Detail Produk</a></li>
+          <li><a href="kategori.html">Kategori</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

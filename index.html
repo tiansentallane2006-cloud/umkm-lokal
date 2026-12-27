@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NiagaLokal — Aplikasi katalog dan inventaris produk toko UMKM untuk mengelola stok, harga, kategori, dan data produk lokal.">
+  <title>Daftar Produk &amp; Inventaris | NiagaLokal UMKM</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a href="#konten-utama" class="skip-link">Lewati ke konten utama</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/img/logo-niagalokal.svg" alt="Ikon toko NiagaLokal berwarna hijau tua dan terakota" width="44" height="44">
+        <span class="brand-text">
+          <strong>NiagaLokal</strong>
+          <small>Katalog &amp; Inventaris UMKM</small>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Navigasi utama">
+        <ul>
+          <li><a href="index.html" aria-current="page">Daftar Produk</a></li>
+          <li><a href="tambah-produk.html">Tambah Produk</a></li>
+          <li><a href="detail-produk.html">Detail Produk</a></li>
+          <li><a href="kategori.html">Kategori</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="konten-utama" class="container main-content">
+    <section class="page-hero" aria-labelledby="judul-halaman">
+      <div class="hero-copy">
+        <p class="eyebrow">Ringkasan Toko &amp; Gudang</p>
+        <h1 id="judul-halaman">Katalog &amp; Inventaris Produk UMKM</h1>
+        <p>
+          Kelola seluruh stok barang dagangan, pantau harga jual, dan temukan produk
+          yang perlu segera di-restok dalam satu dasbor terpusat.
+        </p>
+      </div>
+      <div class="hero-actions">
+        <a href="tambah-produk.html" class="btn btn-primary">+ Tambah Produk Baru</a>
+        <a href="#katalog-unggulan" class="btn btn-secondary">Lihat Katalog Visual</a>
+      </div>
+    </section>
+
+    <section class="stats-section" aria-label="Ringkasan statistik inventaris">
+      <article class="stat-card">
+        <p class="stat-label">Total SKU Produk</p>
+        <p class="stat-value">6</p>
+        <p class="stat-note">Tersebar di 5 kategori aktif</p>
+      </article>
+
+      <article class="stat-card">
+        <p class="stat-label">Total Unit Stok</p>
+        <p class="stat-value">98</p>
+        <p class="stat-note">Barang siap jual di gudang</p>
+      </article>
+
+      <article class="stat-card">
+        <p class="stat-label">Nilai Inventaris</p>
+        <p class="stat-value">Rp10.916.000</p>
+        <p class="stat-note">Berdasarkan harga jual satuan</p>
+      </article>
+
+      <article class="stat-card stat-card-warning">
+        <p class="stat-label">Perlu Restok</p>
+        <p class="stat-value">3</p>
+        <p class="stat-note">2 stok menipis, 1 stok habis</p>
+      </article>
+    </section>
+
+    <section class="card filter-section" aria-labelledby="judul-filter">
+      <h2 id="judul-filter" class="visually-hidden">Pencarian dan Filter Produk</h2>
+      <form action="index.html" method="get" class="filter-form" role="search">
+        <div class="form-group">
+          <label for="cari-produk">Cari Nama atau SKU</label>
+          <input type="search" id="cari-produk" name="q" placeholder="Contoh: Kopi Gayo atau KOP-001">
+        </div>
+
+        <div class="form-group">
+          <label for="filter-kategori">Kategori</label>
+          <select id="filter-kategori" name="kategori">
+            <option value="">Semua Kategori</option>
+            <option value="minuman">Minuman</option>
+            <option value="makanan-ringan">Makanan Ringan</option>
+            <option value="herbal-madu">Herbal &amp; Madu</option>
+            <option value="bumbu-sambal">Bumbu &amp; Sambal</option>
+            <option value="fesyen-kriya">Fesyen &amp; Kriya</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="filter-status">Status Stok</label>
+          <select id="filter-status" name="status">
+            <option value="">Semua Status</option>
+            <option value="tersedia">Tersedia</option>
+            <option value="menipis">Stok Menipis</option>
+            <option value="habis">Habis</option>
+          </select>
+        </div>
+
+        <div class="filter-actions">
+          <button type="submit" class="btn btn-primary">Terapkan Filter</button>
+          <button type="reset" class="btn btn-ghost">Reset</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card table-section" aria-labelledby="judul-tabel-inventaris">
+      <header class="section-header">
+        <div>
+          <h2 id="judul-tabel-inventaris">Daftar Inventaris Produk</h2>
+          <p class="section-subtitle">Menampilkan 6 produk aktif dari seluruh etalase toko.</p>
+        </div>
+        <a href="kategori.html" class="text-link">Kelola kategori &rarr;</a>
+      </header>
+
+      <div class="table-responsive">
+        <table class="data-table">
+          <caption>Tabel inventaris produk toko NiagaLokal beserta harga, jumlah stok, nilai total, dan status ketersediaan.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Produk</th>
+              <th scope="col">SKU</th>
+              <th scope="col">Kategori</th>
+              <th scope="col" class="num">Harga Satuan</th>
+              <th scope="col" class="num">Stok</th>
+              <th scope="col" class="num">Nilai Stok</th>
+              <th scope="col">Status</th>
+              <th scope="col">Aksi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" class="product-cell">
+                <img src="assets/img/kopi-gayo.svg" alt="Kemasan pouch Kopi Arabika Gayo 250 gram berwarna cokelat tua" width="56" height="42">
+                <span>Kopi Arabika Gayo 250g</span>
+              </th>
+              <td class="mono">KOP-001</td>
+              <td>Minuman</td>
+              <td class="num">Rp65.000</td>
+              <td class="num">42</td>
+              <td class="num">Rp2.730.000</td>
+              <td><span class="badge badge-success">Tersedia</span></td>
+              <td class="action-cell">
+                <a href="detail-produk.html?sku=KOP-001" class="btn-link">Detail</a>
+                <a href="tambah-produk.html?mode=edit&amp;sku=KOP-001" class="btn-link">Edit</a>
+              </td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="product-cell">
+                <img src="assets/img/keripik-tempe.svg" alt="Kemasan berdiri Keripik Tempe Daun Jeruk 150 gram berwarna hijau tua" width="56" height="42">
+                <span>Keripik Tempe Daun Jeruk 150g</span>
+              </th>
+              <td class="mono">KRP-002</td>
+              <td>Makanan Ringan</td>
+              <td class="num">Rp22.000</td>
+              <td class="num">8</td>
+              <td class="num">Rp176.000</td>
+              <td><span class="badge badge-warning">Stok Menipis</span></td>
+              <td class="action-cell">
+                <a href="detail-produk.html?sku=KRP-002" class="btn-link">Detail</a>
+                <a href="tambah-produk.html?mode=edit&amp;sku=KRP-002" class="btn-link">Edit</a>
+              </td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="product-cell">
+                <img src="assets/img/madu-hutan.svg" alt="Toples kaca Madu Hutan Sumbawa 500 ml berisi madu berwarna keemasan" width="56" height="42">
+                <span>Madu Hutan Sumbawa 500ml</span>
+              </th>
+              <td class="mono">MDU-003</td>
+              <td>Herbal &amp; Madu</td>
+              <td class="num">Rp125.000</td>
+              <td class="num">18</td>
+              <td class="num">Rp2.250.000</td>
+              <td><span class="badge badge-success">Tersedia</span></td>
+              <td class="action-cell">
+                <a href="detail-produk.html?sku=MDU-003" class="btn-link">Detail</a>
+                <a href="tambah-produk.html?mode=edit&amp;sku=MDU-003" class="btn-link">Edit</a>
+              </td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="product-cell">
+                <img src="assets/img/batik-tulis.svg" alt="Lipatan kain Batik Tulis Pekalongan bermotif klasik biru tua dan cokelat soga" width="56" height="42">
+                <span>Kain Batik Tulis Pekalongan</span>
+              </th>
+              <td class="mono">BTK-004</td>
+              <td>Fesyen &amp; Kriya</td>
+              <td class="num">Rp380.000</td>
+              <td class="num">6</td>
+              <td class="num">Rp2.280.000</td>
+              <td><span class="badge badge-warning">Stok Menipis</span></td>
+              <td class="action-cell">
+                <a href="detail-produk.html?sku=BTK-004" class="btn-link">Detail</a>
+                <a href="tambah-produk.html?mode=edit&amp;sku=BTK-004" class="btn-link">Edit</a>
+              </td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="product-cell">
+                <img src="assets/img/sambal-bawang.svg" alt="Botol kaca Sambal Bawang Rumahan 200 gram berlabel merah pedas" width="56" height="42">
+                <span>Sambal Bawang Rumahan 200g</span>
+              </th>
+              <td class="mono">SMB-005</td>
+              <td>Bumbu &amp; Sambal</td>
+              <td class="num">Rp32.000</td>
+              <td class="num">0</td>
+              <td class="num">Rp0</td>
+              <td><span class="badge badge-danger">Habis</span></td>
+              <td class="action-cell">
+                <a href="detail-produk.html?sku=SMB-005" class="btn-link">Detail</a>
+                <a href="tambah-produk.html?mode=edit&amp;sku=SMB-005" class="btn-link">Edit</a>
+              </td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="product-cell">
+                <img src="assets/img/tas-anyaman.svg" alt="Tas tangan anyaman daun pandan alami berwarna cokelat muda" width="56" height="42">
+                <span>Tas Anyaman Pandan Alami</span>
+              </th>
+              <td class="mono">TAS-006</td>
+              <td>Fesyen &amp; Kriya</td>
+              <td class="num">Rp145.000</td>
+              <td class="num">24</td>
+              <td class="num">Rp3.480.000</td>
+              <td><span class="badge badge-success">Tersedia</span></td>
+              <td class="action-cell">
+                <a href="detail-produk.html?sku=TAS-006" class="btn-link">Detail</a>
+                <a href="tambah-produk.html?mode=edit&amp;sku=TAS-006" class="btn-link">Edit</a>
+              </td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <th scope="row" colspan="4">Total Keseluruhan Inventaris (6 SKU)</th>
+              <td class="num">98</td>
+              <td class="num">Rp10.916.000</td>
+              <td colspan="2">3 produk perlu restok</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </section>
+
+    <section id="katalog-unggulan" class="catalog-section" aria-labelledby="judul-katalog">
+      <header class="section-header">
+        <div>
+          <h2 id="judul-katalog">Etalase Produk Unggulan</h2>
+          <p class="section-subtitle">Pratinjau kartu katalog untuk pelanggan toko.</p>
+        </div>
+      </header>
+
+      <div class="product-grid">
+        <article class="product-card">
+          <figure>
+            <img src="assets/img/kopi-gayo.svg" alt="Kemasan pouch Kopi Arabika Gayo 250 gram dengan biji kopi sangrai di sampingnya" width="400" height="300">
+            <figcaption>Minuman &bull; KOP-001</figcaption>
+          </figure>
+          <div class="product-card-body">
+            <h3>Kopi Arabika Gayo 250g</h3>
+            <p>Biji kopi arabika dataran tinggi Aceh Tengah, sangrai medium dengan aroma cokelat dan karamel.</p>
+            <p class="product-price">Rp65.000 <span class="product-stock">&bull; Stok 42</span></p>
+            <a href="detail-produk.html?sku=KOP-001" class="btn btn-secondary btn-block">Lihat Detail</a>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <figure>
+            <img src="assets/img/madu-hutan.svg" alt="Toples kaca Madu Hutan Sumbawa 500 ml dengan sendok madu kayu" width="400" height="300">
+            <figcaption>Herbal &amp; Madu &bull; MDU-003</figcaption>
+          </figure>
+          <div class="product-card-body">
+            <h3>Madu Hutan Sumbawa 500ml</h3>
+            <p>Madu liar murni tanpa campuran gula, dipanen langsung oleh kelompok petani hutan di Sumbawa.</p>
+            <p class="product-price">Rp125.000 <span class="product-stock">&bull; Stok 18</span></p>
+            <a href="detail-produk.html?sku=MDU-003" class="btn btn-secondary btn-block">Lihat Detail</a>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <figure>
+            <img src="assets/img/tas-anyaman.svg" alt="Tas jinjing anyaman pandan alami hasil kerajinan tangan UMKM" width="400" height="300">
+            <figcaption>Fesyen &amp; Kriya &bull; TAS-006</figcaption>
+          </figure>
+          <div class="product-card-body">
+            <h3>Tas Anyaman Pandan Alami</h3>
+            <p>Tas jinjing ramah lingkungan dengan tali kulit sintetis kuat, cocok untuk belanja maupun santai.</p>
+            <p class="product-price">Rp145.000 <span class="product-stock">&bull; Stok 24</span></p>
+            <a href="detail-produk.html?sku=TAS-006" class="btn btn-secondary btn-block">Lihat Detail</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-brand"><strong>NiagaLokal</strong> &mdash; Katalog &amp; Inventaris Produk UMKM</p>
+        <p class="footer-copy">&copy; 2026 NiagaLokal. Proyek Aplikasi Fullstack Perkuliahan.</p>
+      </div>
+      <nav aria-label="Navigasi footer">
+        <ul>
+          <li><a href="index.html">Daftar Produk</a></li>
+          <li><a href="tambah-produk.html">Tambah Produk</a></li>
+          <li><a href="detail-produk.html">Detail Produk</a></li>
+          <li><a href="kategori.html">Kategori</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

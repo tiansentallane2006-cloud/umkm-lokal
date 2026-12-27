@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <defs>
+    <linearGradient id="bg-kopi" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f2e6d8"/>
+      <stop offset="100%" stop-color="#e3cfb8"/>
+    </linearGradient>
+    <linearGradient id="pouch-kopi" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#4a2c1d"/>
+      <stop offset="55%" stop-color="#613a26"/>
+      <stop offset="100%" stop-color="#3c2216"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg-kopi)"/>
+  <circle cx="320" cy="68" r="56" fill="#d9be9f" opacity="0.55"/>
+  <circle cx="72" cy="242" r="44" fill="#d9be9f" opacity="0.45"/>
+  <ellipse cx="200" cy="256" rx="92" ry="14" fill="#3b2316" opacity="0.18"/>
+  <path d="M132 72l12-22h112l12 22 10 176H122z" fill="url(#pouch-kopi)"/>
+  <path d="M144 50h112l10 18H134z" fill="#2f1a10"/>
+  <rect x="134" y="64" width="132" height="5" fill="#c98c55" opacity="0.85"/>
+  <rect x="148" y="102" width="104" height="114" rx="8" fill="#faf4eb"/>
+  <rect x="156" y="110" width="88" height="98" rx="5" fill="none" stroke="#b85d2b" stroke-width="2"/>
+  <ellipse cx="200" cy="142" rx="18" ry="12" transform="rotate(-24 200 142)" fill="#4a2c1d"/>
+  <path d="M188 148c7-3 17-9 24-12" stroke="#faf4eb" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <text x="200" y="175" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#2f1a10">KOPI GAYO</text>
+  <text x="200" y="191" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" letter-spacing="1.4" fill="#6b4a35">ARABIKA 250G</text>
+  <ellipse cx="102" cy="238" rx="13" ry="8" transform="rotate(-18 102 238)" fill="#4a2c1d"/>
+  <ellipse cx="122" cy="252" rx="11" ry="7" transform="rotate(28 122 252)" fill="#613a26"/>
+  <ellipse cx="294" cy="245" rx="12" ry="7.5" transform="rotate(-32 294 245)" fill="#4a2c1d"/>
+</svg>
