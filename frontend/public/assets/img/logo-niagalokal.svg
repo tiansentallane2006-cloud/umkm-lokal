@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Logo NiagaLokal">
+  <rect width="64" height="64" rx="14" fill="#1f4e3d"/>
+  <path d="M16 25l4-9h24l4 9" fill="none" stroke="#f7f4ee" stroke-width="3.2" stroke-linejoin="round"/>
+  <path d="M16 25c0 4 3 6 6 6s6-2 6-6c0 4 3 6 6 6s6-2 6-6c0 4 3 6 6 6s6-2 6-6" fill="#b85d2b" stroke="#f7f4ee" stroke-width="2.4" stroke-linejoin="round"/>
+  <rect x="20" y="33" width="24" height="17" rx="2.5" fill="none" stroke="#f7f4ee" stroke-width="3"/>
+  <path d="M28 50v-9h8v9" fill="none" stroke="#f7f4ee" stroke-width="3" stroke-linejoin="round"/>
+</svg>

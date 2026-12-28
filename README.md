@@ -1,9 +1,10 @@
 # NiagaLokal — Katalog & Inventaris Produk UMKM
 
-Proyek aplikasi web fullstack perkuliahan untuk mengelola **katalog dan inventaris produk toko UMKM** (dibangun bertahap mulai **Bab 2 — HTML**, **Bab 3 — CSS Native**, hingga pekan ke-14).
+Proyek aplikasi web fullstack perkuliahan untuk mengelola **katalog dan inventaris produk toko UMKM** (dibangun bertahap mulai **Bab 2 — HTML**, **Bab 3 — CSS Native**, **Bab React Dasar (Frontend Skeleton)**, hingga pekan ke-14).
 
 - **Repository GitHub:** https://github.com/tiansentallane2006-cloud/umkm-lokal
 - **Studi Kasus:** Aplikasi Katalog & Inventaris Produk Toko UMKM (NiagaLokal)
+- **Stack Frontend Saat Ini:** React 19 + Vite 6 + Tailwind CSS v4 + React Router (`HashRouter`) + Lucide Icons
 
 ## Identitas Mahasiswa
 
@@ -12,69 +13,142 @@ Proyek aplikasi web fullstack perkuliahan untuk mengelola **katalog dan inventar
 - **Kelas / Mata Kuliah:** `[Isi Kelas / Pemrograman Web / Fullstack]`
 - **Dosen Pengampu:** `[Isi Nama Dosen]`
 
-## Daftar Halaman (4 Halaman)
+## Tugas Bab React Dasar — Frontend Skeleton (`frontend/`)
 
-1. **`index.html`** — Halaman utama & daftar inventaris produk (ringkasan statistik, form filter/pencarian, tabel inventaris lengkap dengan `caption`, `thead`, `tbody`, `tfoot`, serta etalase kartu produk unggulan).
-2. **`tambah-produk.html`** — Formulir tambah/edit produk lengkap dengan `<fieldset>`, `<legend>`, `<label for="">`, validasi HTML5 dasar, upload foto, input tanggal, serta panel panduan SKU.
-3. **`detail-produk.html`** — Halaman detail produk (`Kopi Arabika Gayo 250g`) dengan `<figure>`, `<figcaption>`, `<dl>` ringkasan cepat, tabel spesifikasi, catatan gudang & pemasok, tabel riwayat mutasi stok, dan produk lainnya.
-4. **`kategori.html`** — Halaman kategori produk & mitra pemasok beserta form tambah kategori baru.
+Pada tahap ini, kerangka tampilan frontend dibangun ulang secara modular menggunakan **React** dan **Tailwind CSS** (tanpa koneksi backend/database; data disimpan sementara pada state React menggunakan *Context API*). Seluruh berkas statis Bab 2 & Bab 3 di *root* tetap dipertahankan sebagai arsip tahapan sebelumnya.
 
-## Struktur Folder
+### Halaman & Fitur Utama
+
+1. **Dashboard (`/` — `DashboardPage.jsx`)**
+   - Layout grid responsif Tailwind: 4 kartu KPI (`grid-cols-1 sm:grid-cols-2 lg:grid-cols-4`), panel 2 kolom prioritas restok & distribusi stok per kategori (`lg:grid-cols-3`), serta etalase kartu produk unggulan (`sm:grid-cols-2 lg:grid-cols-3`).
+2. **Daftar Produk & Stok (`/produk` — `ProductListPage.jsx`)**
+   - Tabel data inventaris responsif (`overflow-x-auto`) dengan `caption`, `thead`, `tbody`, dan `tfoot` dinamis.
+   - Pencarian berdasarkan nama/SKU/pemasok, filter kategori & status stok, serta tombol beralih tampilan **Tabel / Kartu**.
+3. **Formulir Tambah / Edit Produk (`/tambah-produk` & `/edit-produk/:sku` — `ProductFormPage.jsx`)**
+   - Layout 2 kolom (formulir utama + panel panduan SKU).
+   - Validasi sisi klien pada kolom wajib & pola SKU (`AAA-000`), radio/checkbox bergaya custom, serta pratinjau unggah foto langsung di browser.
+4. **Detail Produk (`/produk/:sku` — `ProductDetailPage.jsx`)**
+   - Ringkasan harga & margin kotor, tabel spesifikasi produk, catatan gudang/pemasok, tabel riwayat mutasi stok, dan produk terkait.
+5. **Kategori & Pemasok (`/kategori` — `CategoryPage.jsx`)**
+   - Tabel kategori aktif dan formulir mini untuk menambah kategori baru ke state aplikasi.
+6. **Navigasi Responsif (`Navbar.jsx` & `Footer.jsx`)**
+   - Navigasi horizontal lengkap di layar **desktop (`≥ 768px`)** dengan indikator halaman aktif.
+   - Tombol hamburger yang membuka menu navigasi vertikal di layar **mobile (`< 768px`)**.
+
+### Alasan Pemilihan Tailwind CSS
+
+Proyek **NiagaLokal — Katalog & Inventaris Produk UMKM** memilih **Tailwind CSS** (bukan Bootstrap) dengan beberapa pertimbangan yang terkait langsung dengan karakteristik aplikasi:
+
+1. **Konsistensi Identitas Visual UMKM:** NiagaLokal sudah memiliki sistem desain hangat khas toko lokal dari Bab 3 (latar krem `#f7f4ee`, hijau tua `#1f4e3d`, aksen terakota `#b85d2b`, serta warna status stok). Dengan Tailwind v4 (`@theme`), seluruh token warna dan tipografi dapat langsung dipetakan tanpa perlu menimpa gaya bawaan framework seperti pada Bootstrap.
+2. **Fleksibilitas Layout Dashboard, Tabel, & Katalog:** Aplikasi inventaris memiliki variasi tata letak yang berbeda di tiap halaman (grid 4 KPI, panel 2:1, tabel data padat, kartu etalase, dan formulir multi-bagian). Utilitas `grid`, `flex`, serta *breakpoint* responsif (`sm:`, `md:`, `lg:`) memudahkan penyesuaian tampilan desktop dan mobile secara presisi langsung di dalam komponen React.
+3. **Modular & Mudah Dikembangkan hingga Pekan ke-14:** Setiap komponen UI (`Badge`, `Navbar`, kartu KPI, baris tabel) menyimpan gaya visualnya sendiri sehingga mudah dipelihara saat fitur CRUD, autentikasi, dan integrasi API ditambahkan.
+4. **Ukuran Bundle Produksi Ringkas:** Tailwind hanya menyertakan kelas CSS yang benar-benar dipakai pada hasil build produksi (`vite build`), sehingga performa muat halaman tetap ringan bagi pelaku UMKM yang mengakses dari perangkat seluler.
+
+### Checklist Tugas Bab React Dasar
+
+- [x] Studi kasus konsisten: **NiagaLokal — Katalog & Inventaris Produk UMKM**.
+- [x] 1 halaman utama / **dashboard** dengan layout grid responsif Tailwind CSS.
+- [x] 1 halaman **tabel / daftar data** produk (beserta fitur cari, filter, dan toggle Tabel/Kartu) + tabel kategori.
+- [x] 1 halaman **formulir** tambah/edit produk dengan validasi sisi klien (tanpa backend/database).
+- [x] **Navigasi responsif** (navbar horizontal di desktop, menu hamburger vertikal di mobile).
+- [x] Diuji pada 2 ukuran layar: **desktop (`1280px`)** dan **mobile (`390px`)**, bebas *horizontal overflow* dan seluruh gambar termuat.
+- [x] Alasan pemilihan **Tailwind CSS** dituliskan pada README ini.
+- [x] Screenshot seluruh halaman & menu mobile disimpan di `docs/screenshots/react/`.
+- [x] Dilanjutkan pada repository GitHub yang sama tanpa menghapus histori/arsip Bab 2 dan Bab 3.
+
+## Screenshot Tugas Bab React Dasar (Desktop vs Mobile)
+
+### 1. Dashboard (`#/`)
+
+| Desktop (1280px) | Mobile (390px) |
+| :---: | :---: |
+| ![Dashboard desktop](docs/screenshots/react/desktop/01-dashboard-desktop.png) | ![Dashboard mobile](docs/screenshots/react/mobile/01-dashboard-mobile.png) |
+
+### 2. Daftar Produk & Stok (`#/produk`)
+
+| Desktop (1280px) | Mobile (390px) |
+| :---: | :---: |
+| ![Daftar produk React desktop](docs/screenshots/react/desktop/02-daftar-produk-desktop.png) | ![Daftar produk React mobile](docs/screenshots/react/mobile/02-daftar-produk-mobile.png) |
+
+### 3. Formulir Tambah Produk (`#/tambah-produk`)
+
+| Desktop (1280px) | Mobile (390px) |
+| :---: | :---: |
+| ![Tambah produk React desktop](docs/screenshots/react/desktop/03-tambah-produk-desktop.png) | ![Tambah produk React mobile](docs/screenshots/react/mobile/03-tambah-produk-mobile.png) |
+
+### 4. Detail Produk (`#/produk/KOP-001`)
+
+| Desktop (1280px) | Mobile (390px) |
+| :---: | :---: |
+| ![Detail produk React desktop](docs/screenshots/react/desktop/04-detail-produk-desktop.png) | ![Detail produk React mobile](docs/screenshots/react/mobile/04-detail-produk-mobile.png) |
+
+### 5. Kategori & Pemasok (`#/kategori`)
+
+| Desktop (1280px) | Mobile (390px) |
+| :---: | :---: |
+| ![Kategori React desktop](docs/screenshots/react/desktop/05-kategori-desktop.png) | ![Kategori React mobile](docs/screenshots/react/mobile/05-kategori-mobile.png) |
+
+### 6. Navigasi Mobile Terbuka (`390px`)
+
+| Menu Hamburger Mobile |
+| :---: |
+| ![Menu navigasi mobile terbuka](docs/screenshots/react/mobile/06-menu-mobile-terbuka.png) |
+
+## Cara Menjalankan Aplikasi React Secara Lokal
+
+Pastikan Node.js LTS sudah terpasang, lalu jalankan:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Untuk membuat hasil build produksi:
+
+```bash
+npm run build
+npm run preview
+```
+
+## Struktur Folder Proyek
 
 ```text
 umkm-lokal/
-├── index.html
+├── frontend/                              # Bab React Dasar (React + Vite + Tailwind CSS)
+│   ├── index.html
+│   ├── package.json
+│   ├── vite.config.js
+│   ├── public/assets/img/                 # Aset logo & ilustrasi produk SVG
+│   └── src/
+│       ├── components/                    # Navbar, Footer, Layout, Badge
+│       ├── context/                       # InventoryContext (state sementara)
+│       ├── data/                          # Data dummy produk & kategori
+│       ├── pages/                         # Dashboard, Daftar Produk, Form, Detail, Kategori
+│       ├── utils/                         # Formatter Rupiah, tanggal, & status stok
+│       ├── App.jsx
+│       ├── index.css                      # Konfigurasi tema Tailwind CSS v4
+│       └── main.jsx
+├── index.html                             # Arsip Bab 2 & 3 (HTML/CSS statis)
 ├── tambah-produk.html
 ├── detail-produk.html
 ├── kategori.html
-├── css/
-│   └── style.css
-├── assets/
-│   └── img/
-│       ├── logo-niagalokal.svg
-│       ├── kopi-gayo.svg
-│       ├── keripik-tempe.svg
-│       ├── madu-hutan.svg
-│       ├── batik-tulis.svg
-│       ├── sambal-bawang.svg
-│       └── tas-anyaman.svg
-├── docs/
-│   └── screenshots/
-│       ├── 01-daftar-produk.png           # Arsip Bab 2 (HTML murni)
-│       ├── 02-tambah-produk.png           # Arsip Bab 2 (HTML murni)
-│       ├── 03-detail-produk.png           # Arsip Bab 2 (HTML murni)
-│       ├── 04-kategori.png                # Arsip Bab 2 (HTML murni)
-│       ├── desktop/                       # Bab 3 CSS — Desktop (1280px)
-│       │   ├── 01-daftar-produk-desktop.png
-│       │   ├── 02-tambah-produk-desktop.png
-│       │   ├── 03-detail-produk-desktop.png
-│       │   └── 04-kategori-desktop.png
-│       ├── mobile/                        # Bab 3 CSS — Mobile (390px)
-│       │   ├── 01-daftar-produk-mobile.png
-│       │   ├── 02-tambah-produk-mobile.png
-│       │   ├── 03-detail-produk-mobile.png
-│       │   └── 04-kategori-mobile.png
-│       └── README.md
-├── .gitignore
+├── css/style.css
+├── assets/img/
+├── docs/screenshots/
+│   ├── react/
+│   │   ├── desktop/                       # Screenshot React — Desktop (1280px)
+│   │   └── mobile/                        # Screenshot React — Mobile (390px)
+│   ├── desktop/                           # Arsip Bab 3 — Desktop (1280px)
+│   ├── mobile/                            # Arsip Bab 3 — Mobile (390px)
+│   ├── 01-daftar-produk.png ...           # Arsip Bab 2 (HTML murni)
+│   └── README.md
 └── README.md
 ```
 
-## Checklist Tugas Bab 3 — CSS Native
+---
 
-- [x] Melanjutkan file HTML dari tugas Minggu 2 tanpa mengubah struktur semantik utama.
-- [x] Menggunakan satu external stylesheet **`css/style.css`** (CSS native tanpa framework) yang terhubung ke seluruh 4 halaman.
-- [x] **Font properties (`font-family`, `font-size`, `font-weight`)**: diterapkan eksplisit dan konsisten pada `body`, `p`, `h1`–`h3`, `label`, navigasi, serta kode SKU (`.mono` dengan `white-space: nowrap`).
-- [x] **Styling list (`ul`/`ol`)**: menu navigasi header (`.site-nav ul`), navigasi footer (`.site-footer nav ul`), breadcrumb dengan pemisah `/` (`.breadcrumb ol`), dan daftar panduan SKU dengan marker aksen terakota (`.guide-list`).
-- [x] **Alignment teks (`text-align`)**: rata kiri pada judul/label/isi/caption tabel, rata kanan pada kolom angka (`.num`), serta rata tengah pada keterangan gambar (`.detail-media figcaption`), navigasi mobile, dan footer mobile.
-- [x] **Identitas visual & warna konsisten**: skema warna berbasis CSS Custom Properties (`:root`) — latar krem hangat `#f7f4ee`, permukaan putih `#ffffff`, hijau tua utama `#1f4e3d`, aksen terakota `#b85d2b`, serta warna semantik status stok (`Tersedia`, `Stok Menipis`, `Habis`).
-- [x] **Penggunaan `<div>` dan `<span>`**: mengelompokkan komponen untuk styling khusus (`.header-inner`, `.hero-copy`, `.hero-actions`, `.form-group`, `.product-grid`, `.product-card-body`, `.detail-summary`, `.brand-text`, `.badge`, `.required-mark`, `.product-stock`, dll.).
-- [x] **Responsive `@media` query**:
-  - `@media (max-width: 960px)`: grid statistik dan katalog produk menjadi 2 kolom, layout 2 kolom (form/detail/kategori) menjadi 1 kolom.
-  - `@media (max-width: 640px)`: navigasi utama (`.site-nav ul`) berubah dari **horizontal ke vertikal** (full-width dengan indikator aktif jelas), header menjadi non-sticky, seluruh grid/form menjadi 1 kolom, footer tersusun vertikal rata tengah, serta grid item menggunakan `min-width: 0` agar bebas horizontal overflow di layar `390px`.
-- [x] Screenshot **desktop (`1280px`)** dan **mobile (`390px`)** disertakan pada `docs/screenshots/` dan ditampilkan di bawah.
-- [x] Dilanjutkan pada repository GitHub yang sama dengan commit baru (tidak menimpa histori commit sebelumnya).
-
-## Screenshot Tugas Bab 3 — CSS Native (Desktop vs Mobile)
+## Arsip Screenshot Tugas Bab 3 — CSS Native (Desktop vs Mobile)
 
 ### 1. Daftar Produk & Inventaris (`index.html`)
 
@@ -107,17 +181,8 @@ umkm-lokal/
 - [x] Aksesibilitas dasar: `lang="id"`, *skip link*, `alt` deskriptif pada seluruh `<img>`, `<label for>` terhubung ke `id`, `aria-current="page"`, serta `scope="col"` / `scope="row"` pada tabel.
 - [x] Screenshot HTML murni tanpa CSS tersimpan di `docs/screenshots/01-daftar-produk.png` s.d. `04-kategori.png`.
 
-## Cara Menjalankan Secara Lokal
-
-Buka file `index.html` langsung di browser (Chrome/Edge/Firefox) atau jalankan server lokal sederhana:
-
-```bash
-python -m http.server 8000
-```
-
-Lalu kunjungi `http://localhost:8000` di browser.
-
 ## Rencana Pengembangan Selanjutnya
 
-- **Minggu 4**: Migrasi/eksplorasi styling menggunakan Bootstrap / Tailwind CSS.
-- **Pekan Berikutnya**: Interaktivitas JavaScript, REST API / Backend, Database, dan fitur CRUD penuh.
+- Integrasi state persisten / REST API Backend (Node.js / Express) dan Database.
+- Autentikasi admin toko & fitur CRUD produk penuh ke server.
+- Laporan stok opname dan ekspor data inventaris.

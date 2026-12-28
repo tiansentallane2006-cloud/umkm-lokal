@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #f7f4ee;
+  --color-cream-subtle: #f1ece2;
+  --color-surface: #ffffff;
+  --color-forest: #1f4e3d;
+  --color-forest-dark: #163a2d;
+  --color-forest-soft: #e6f0ec;
+  --color-terracotta: #b85d2b;
+  --color-terracotta-dark: #98491f;
+  --color-terracotta-soft: #faece3;
+  --color-ink: #1f2421;
+  --color-ink-muted: #56605a;
+  --color-sand: #ded6c6;
+  --color-sand-strong: #c9bfa9;
+
+  --color-status-ok-bg: #e6f4ec;
+  --color-status-ok-text: #165936;
+  --color-status-ok-border: #b6ddc6;
+  --color-status-low-bg: #fdf2dd;
+  --color-status-low-text: #864c09;
+  --color-status-low-border: #ecd099;
+  --color-status-empty-bg: #fbeae7;
+  --color-status-empty-text: #8e291f;
+  --color-status-empty-border: #e9bab2;
+
+  --font-sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", "Segoe UI Mono", Menlo, Consolas, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
